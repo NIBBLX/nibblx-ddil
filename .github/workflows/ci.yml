@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, Sanitize, Chaos Bench & SBOM (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify toolchain
+        run: |
+          g++ --version
+          rustc --version
+          cargo --version
+          python3 --version
+
+      - name: Gate 1 — Zero-warning Release Build (C++20 + std-only Rust)
+        run: make all
+
+      - name: Gate 2 — Unit Tests & Self-Test
+        run: make test
+
+      - name: Gate 3 — C++20 AddressSanitizer & UndefinedBehaviorSanitizer
+        run: make test-asan
+
+      - name: Gate 4 — 10/10 Live Chaos & Comparative Benchmarks
+        run: make bench
+
+      - name: Gate 5 — CycloneDX 1.5 SBOM Freshness Check
+        run: |
+          python3 tools/generate_sbom.py
+          git diff --exit-code docs/sbom-cyclonedx.json

@@ -1,0 +1,161 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T07:53:22Z",
+    "component": {
+      "type": "application",
+      "name": "nibblx-ddil",
+      "version": "1.4.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "LicenseRef-NIBBLX-Evaluation-1.0"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "nibblx:core-fec@1.4.2",
+      "name": "core-fec",
+      "version": "1.4.2",
+      "supplier": {
+        "name": "NIBBLX (India)"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "LicenseRef-NIBBLX-Evaluation-1.0"
+          }
+        }
+      ],
+      "description": "Zero-dep C++20 GF(256) Systematic Cauchy + Rateless RLNC + In-Network Recoding FEC Engine",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eff01490ad19543d90e65eab2003c3302b9b39a9323eb5d495767315f1fc7d52"
+        }
+      ],
+      "properties": [
+        {
+          "name": "nibblx:external_dependencies",
+          "value": "0"
+        },
+        {
+          "name": "nibblx:source_files_count",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "nibblx:core-crdt@1.4.2",
+      "name": "core-crdt",
+      "version": "1.4.2",
+      "supplier": {
+        "name": "NIBBLX (India)"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "LicenseRef-NIBBLX-Evaluation-1.0"
+          }
+        }
+      ],
+      "description": "Zero-dep C++20 HLC Delta-State CRDT + 16-Bucket SHA3-256 Merkle Engine",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "af36f22e9b07b256eb4c8bfe71a5f2e534b2dba568063380b84b58142512a722"
+        }
+      ],
+      "properties": [
+        {
+          "name": "nibblx:external_dependencies",
+          "value": "0"
+        },
+        {
+          "name": "nibblx:source_files_count",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "nibblx:core-wire@1.4.2",
+      "name": "core-wire",
+      "version": "1.4.2",
+      "supplier": {
+        "name": "NIBBLX (India)"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "LicenseRef-NIBBLX-Evaluation-1.0"
+          }
+        }
+      ],
+      "description": "Zero-dep C++20 FIPS-203 ML-KEM-1024 + Session KDF + NIBBLX-512 SIV + Anti-Replay Wire Engine",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5d4d10e8ce12b747aa23d4136ac315f5e85b52482f5ceda9ee435cd2ef8d4477"
+        }
+      ],
+      "properties": [
+        {
+          "name": "nibblx:external_dependencies",
+          "value": "0"
+        },
+        {
+          "name": "nibblx:source_files_count",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "nibblx:ddild@1.4.2",
+      "name": "ddild",
+      "version": "1.4.2",
+      "supplier": {
+        "name": "NIBBLX (India)"
+      },
+      "licenses": [
+        {
+          "license": {
+            "id": "LicenseRef-NIBBLX-Evaluation-1.0"
+          }
+        }
+      ],
+      "description": "Zero-dep std-only Rust DDIL Mesh Daemon (PRoPHETv2 RFC 6693 + Binary Spray-and-Focus, Live ML-KEM-1024 Handshake, Linux Serial KISS LoRa Adapter, Store-Carry-Forward)",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "85b084faf4cb6c2a8f3809b603bc32bc7c6fefb0e6bcada5101d163b1bd3896e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "nibblx:external_dependencies",
+          "value": "0"
+        },
+        {
+          "name": "nibblx:source_files_count",
+          "value": "10"
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "properties": [
+    {
+      "name": "nibblx:audited_source_files",
+      "value": "24"
+    }
+  ]
+}

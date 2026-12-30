@@ -1,0 +1,15 @@
+[package]
+name = "ddild"
+version = "1.4.2"
+edition = "2021"
+description = "Zero-dependency DDIL mesh & state sync daemon (GF(256) Cauchy/RLNC FEC + In-Network Recoding, HLC Delta-CRDT, PRoPHETv2 RFC 6693 + Binary Spray-and-Focus, Live ML-KEM-1024 Handshake, Linux Serial KISS LoRa Adapter)"
+license-file = "../LICENSE"
+
+[dependencies]
+# Zero external crates — std-only Rust linked statically to C++20 core-fec, core-crdt, and core-wire.
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = "symbols"
