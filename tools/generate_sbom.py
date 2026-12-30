@@ -3,7 +3,6 @@
 import hashlib
 import json
 import os
-from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION = "1.4.2"
@@ -59,7 +58,7 @@ sbom = {
     "specVersion": "1.5",
     "version": 1,
     "metadata": {
-        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "timestamp": os.environ.get("SOURCE_DATE_EPOCH_ISO", "2026-12-30T00:00:00Z"),
         "component": {
             "type": "application",
             "name": "nibblx-ddil",
@@ -76,4 +75,5 @@ out_path = os.path.join(ROOT, "docs", "sbom-cyclonedx.json")
 os.makedirs(os.path.dirname(out_path), exist_ok=True)
 with open(out_path, "w", encoding="utf-8") as f:
     json.dump(sbom, f, indent=2)
+    f.write("\n")
 print(f"[SBOM] Generated CycloneDX 1.5 SBOM v{VERSION} -> {out_path} ({len(components)} internal components, 0 third-party deps, {total_files} files hashed)")
